@@ -1,0 +1,740 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cook Smart Home</title>
+  <script src="theme.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .recipe-marquee-viewport {
+      overflow-x: auto;
+      overflow-y: hidden;
+      width: 100%;
+      cursor: grab;
+      scrollbar-width: none;
+      touch-action: pan-y;
+      user-select: none;
+    }
+    .recipe-marquee-viewport::-webkit-scrollbar {
+      display: none;
+    }
+    .recipe-marquee-viewport.is-dragging {
+      cursor: grabbing;
+    }
+    .recipe-marquee-track {
+      display: flex;
+      width: max-content;
+    }
+    .recipe-marquee-group {
+      display: flex;
+      flex: none;
+      align-items: stretch;
+      gap: 1rem;
+      padding-right: 1rem;
+    }
+    .recipe-marquee-group > .recipe-card {
+      flex: 0 0 clamp(240px, 78vw, 320px);
+      width: clamp(240px, 78vw, 320px);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .recipe-marquee-clone { display: none; }
+      .recipe-marquee-viewport {
+        scrollbar-width: thin;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-surface flex flex-col pb-24">
+
+    <!-- Top Header -->
+    <header class="px-xl pt-xl pb-lg flex items-center justify-between gap-md">
+      <a href="index.html" class="inline-flex items-baseline gap-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+        <span class="font-display text-display-lg-mobile text-on-surface" data-design-text-token="display-lg-mobile">Cook</span><span class="font-display text-display-lg-mobile text-primary" data-design-text-token="display-lg-mobile">Smart</span>
+      </a>
+
+      <!-- COMPONENT: button-primary-pill -->
+      <a
+        href="ingredients.html"
+        data-component-id="button-primary-pill"
+        data-component-type="button"
+        data-component-variant="primary"
+        class="inline-flex items-center justify-center gap-xs bg-primary text-on-primary hover:bg-primary-hover px-lg py-sm rounded-full font-label text-label-sm whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      >
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">kitchen</span>
+        <span data-design-text-token="label-sm">Cook with Pantry</span>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-2xl">
+
+      <!-- Search Bar -->
+      <section class="px-xl" aria-label="Recipe search">
+        <!-- COMPONENT: searchbar-standard -->
+        <form
+          id="recipe-search-form"
+          data-component-id="searchbar-standard"
+          data-component-type="searchbar"
+          data-component-variant="standard"
+          role="search"
+          class="relative flex items-center w-full bg-surface-input border border-outline rounded-input px-lg py-md gap-md focus-within:border-primary transition-colors duration-state-change ease-state-change"
+        >
+          <button type="submit" aria-label="Submit search" class="inline-flex items-center justify-center text-muted shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+          </button>
+          <input
+            id="search-input-01"
+            type="search"
+            aria-label="Search recipes, dishes, or cravings"
+            placeholder="Search recipes, dishes, or cravings..."
+            class="w-full bg-transparent border-0 p-0 font-body text-body-md text-on-surface-input placeholder:text-muted focus:ring-0 focus:outline-none"
+          />
+        </form>
+      </section>
+
+      <!-- Horizontal Scrollable Category Chips -->
+      <section aria-label="Food categories">
+        <div class="flex justify-end px-xl pb-sm">
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch to light mode"
+            title="Switch to light mode"
+            class="inline-flex items-center gap-xs rounded-full border border-outline bg-surface-card px-md py-xs font-label text-label-sm text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <span id="theme-icon" class="material-symbols-outlined text-body-md" aria-hidden="true">light_mode</span>
+            <span id="theme-label">Light mode</span>
+          </button>
+        </div>
+        <div id="category-chips" class="flex items-center gap-sm overflow-x-auto no-scrollbar px-xl">
+          <!-- COMPONENT: chip-filter-active -->
+          <button
+            data-component-id="chip-filter-active"
+            data-component-type="chip"
+            data-component-variant="filter"
+            data-category="All"
+            type="button"
+            aria-pressed="true"
+            class="category-chip inline-flex items-center justify-center whitespace-nowrap shrink-0 px-lg py-sm rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <span data-design-text-token="label-lg">All</span>
+          </button>
+
+          <!-- COMPONENT: chip-filter -->
+          <button
+            data-component-id="chip-filter"
+            data-component-type="chip"
+            data-component-variant="filter"
+            data-category="Quick 15m"
+            type="button"
+            aria-pressed="false"
+            class="category-chip inline-flex items-center justify-center whitespace-nowrap shrink-0 px-lg py-sm rounded-full bg-surface-card border border-outline text-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <span data-design-text-token="label-lg">Quick 15m</span>
+          </button>
+
+          <button
+            data-component-id="chip-filter"
+            data-component-type="chip"
+            data-component-variant="filter"
+            data-category="Pasta"
+            type="button"
+            aria-pressed="false"
+            class="category-chip inline-flex items-center justify-center whitespace-nowrap shrink-0 px-lg py-sm rounded-full bg-surface-card border border-outline text-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <span data-design-text-token="label-lg">Pasta</span>
+          </button>
+
+          <button
+            data-component-id="chip-filter"
+            data-component-type="chip"
+            data-component-variant="filter"
+            data-category="Bowls"
+            type="button"
+            aria-pressed="false"
+            class="category-chip inline-flex items-center justify-center whitespace-nowrap shrink-0 px-lg py-sm rounded-full bg-surface-card border border-outline text-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <span data-design-text-token="label-lg">Bowls</span>
+          </button>
+
+          <button
+            data-component-id="chip-filter"
+            data-component-type="chip"
+            data-component-variant="filter"
+            data-category="Grill"
+            type="button"
+            aria-pressed="false"
+            class="category-chip inline-flex items-center justify-center whitespace-nowrap shrink-0 px-lg py-sm rounded-full bg-surface-card border border-outline text-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <span data-design-text-token="label-lg">Grill</span>
+          </button>
+
+          <button data-category="Breakfast" type="button" aria-pressed="false" class="category-chip inline-flex items-center justify-center whitespace-nowrap shrink-0 px-lg py-sm rounded-full bg-surface-card border border-outline text-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-lg">Breakfast</span>
+          </button>
+          <button data-category="Vegetarian" type="button" aria-pressed="false" class="category-chip inline-flex items-center justify-center whitespace-nowrap shrink-0 px-lg py-sm rounded-full bg-surface-card border border-outline text-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-lg">Vegetarian</span>
+          </button>
+          <button data-category="Seafood" type="button" aria-pressed="false" class="category-chip inline-flex items-center justify-center whitespace-nowrap shrink-0 px-lg py-sm rounded-full bg-surface-card border border-outline text-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-lg">Seafood</span>
+          </button>
+          <button data-category="Soups" type="button" aria-pressed="false" class="category-chip inline-flex items-center justify-center whitespace-nowrap shrink-0 px-lg py-sm rounded-full bg-surface-card border border-outline text-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-lg">Soups</span>
+          </button>
+          <button data-category="Salads" type="button" aria-pressed="false" class="category-chip inline-flex items-center justify-center whitespace-nowrap shrink-0 px-lg py-sm rounded-full bg-surface-card border border-outline text-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-lg">Salads</span>
+          </button>
+
+          <button
+            data-component-id="chip-filter"
+            data-component-type="chip"
+            data-component-variant="filter"
+            data-category="Desserts"
+            type="button"
+            aria-pressed="false"
+            class="category-chip inline-flex items-center justify-center whitespace-nowrap shrink-0 px-lg py-sm rounded-full bg-surface-card border border-outline text-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <span data-design-text-token="label-lg">Desserts</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Featured Recipes Section -->
+      <section class="px-xl flex flex-col gap-lg" aria-labelledby="featured-heading">
+        <div class="flex items-center justify-between gap-md flex-wrap">
+          <h2 id="featured-heading" class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">Featured Recipes</h2>
+          <div class="flex items-center gap-sm shrink-0">
+            <span id="recipe-count" class="font-label text-label-sm text-muted tabular-nums" data-design-text-token="label-sm">12 dishes</span>
+            <span class="font-label text-label-sm text-muted">Drag to browse</span>
+          </div>
+        </div>
+
+        <div
+          id="recipe-grid"
+          class="grid grid-cols-1 gap-lg"
+          title="Drag to browse recipes"
+        >
+
+          <!-- Recipe Card 1 -->
+          <!-- COMPONENT: card-elevated -->
+          <article
+            data-component-id="card-elevated"
+            data-component-type="card"
+            data-component-variant="elevated"
+            data-category="Quick 15m"
+            data-title="garlic butter herb chicken skillet"
+            data-recipe-id="garlic-butter-herb-chicken"
+            class="recipe-card bg-surface-card border border-outline rounded-card overflow-hidden flex flex-col"
+          >
+            <div class="relative w-full aspect-[16/10] bg-surface-input overflow-hidden">
+              <img
+                src="images/recipe_herb_chicken_skillet.jpg"
+                alt="Garlic butter herb chicken skillet"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-md left-md inline-flex items-center gap-xs bg-surface/90 text-on-surface px-md py-xs rounded-full border border-outline font-label text-label-sm tabular-nums">
+                <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">schedule</span>
+                <span data-design-text-token="label-sm">25 mins</span>
+              </span>
+              <button
+                type="button"
+                aria-label="Bookmark Garlic Butter Herb Chicken Skillet"
+                aria-pressed="false"
+                class="bookmark-btn absolute top-md right-md inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface/90 border border-outline text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_border</span>
+              </button>
+            </div>
+            <a href="recipe.html" class="p-lg flex flex-col gap-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <div class="flex items-center gap-sm text-muted font-label text-label-sm tabular-nums">
+                <span data-design-text-token="label-sm">Easy</span>
+                <span aria-hidden="true">&middot;</span>
+                <span data-design-text-token="label-sm">420 kcal</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface-card text-balance" data-design-text-token="title-md">Garlic Butter Herb Chicken Skillet</h3>
+            </a>
+          </article>
+
+          <!-- Recipe Card 2 -->
+          <article
+            data-component-id="card-elevated"
+            data-component-type="card"
+            data-component-variant="elevated"
+            data-category="Pasta"
+            data-title="spicy chili garlic rigatoni"
+            data-recipe-id="spicy-chili-garlic-rigatoni"
+            class="recipe-card bg-surface-card border border-outline rounded-card overflow-hidden flex flex-col"
+          >
+            <div class="relative w-full aspect-[16/10] bg-surface-input overflow-hidden">
+              <img
+                src="images/recipe_spicy_rigatoni.jpg"
+                alt="Creamy spicy rigatoni pasta garnished with basil and parmesan"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-md left-md inline-flex items-center gap-xs bg-surface/90 text-on-surface px-md py-xs rounded-full border border-outline font-label text-label-sm tabular-nums">
+                <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">schedule</span>
+                <span data-design-text-token="label-sm">20 mins</span>
+              </span>
+              <button
+                type="button"
+                aria-label="Bookmark Spicy Chili Garlic Rigatoni"
+                aria-pressed="true"
+                class="bookmark-btn absolute top-md right-md inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface/90 border border-outline text-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">bookmark</span>
+              </button>
+            </div>
+            <a href="recipe.html" class="p-lg flex flex-col gap-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <div class="flex items-center gap-sm text-muted font-label text-label-sm tabular-nums">
+                <span data-design-text-token="label-sm">Easy</span>
+                <span aria-hidden="true">&middot;</span>
+                <span data-design-text-token="label-sm">510 kcal</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface-card text-balance" data-design-text-token="title-md">Spicy Chili Garlic Rigatoni</h3>
+            </a>
+          </article>
+
+          <!-- Recipe Card 3 -->
+          <article
+            data-component-id="card-elevated"
+            data-component-type="card"
+            data-component-variant="elevated"
+            data-category="Bowls"
+            data-title="charred miso salmon power bowl"
+            data-recipe-id="charred-miso-salmon-bowl"
+            class="recipe-card bg-surface-card border border-outline rounded-card overflow-hidden flex flex-col"
+          >
+            <div class="relative w-full aspect-[16/10] bg-surface-input overflow-hidden">
+              <img
+                src="images/recipe_garlic_salmon.jpg"
+                alt="Charred miso salmon power bowl with avocado, edamame, and sesame seeds"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-md left-md inline-flex items-center gap-xs bg-surface/90 text-on-surface px-md py-xs rounded-full border border-outline font-label text-label-sm tabular-nums">
+                <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">schedule</span>
+                <span data-design-text-token="label-sm">22 mins</span>
+              </span>
+              <button
+                type="button"
+                aria-label="Bookmark Charred Miso Salmon Power Bowl"
+                aria-pressed="false"
+                class="bookmark-btn absolute top-md right-md inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface/90 border border-outline text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_border</span>
+              </button>
+            </div>
+            <a href="recipe.html" class="p-lg flex flex-col gap-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <div class="flex items-center gap-sm text-muted font-label text-label-sm tabular-nums">
+                <span data-design-text-token="label-sm">Easy</span>
+                <span aria-hidden="true">&middot;</span>
+                <span data-design-text-token="label-sm">480 kcal</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface-card text-balance" data-design-text-token="title-md">Charred Miso Salmon Power Bowl</h3>
+            </a>
+          </article>
+
+          <!-- Recipe Card 4 -->
+          <article
+            data-component-id="card-elevated"
+            data-component-type="card"
+            data-component-variant="elevated"
+            data-category="Desserts"
+            data-title="chocolate peanut butter energy bites"
+            data-recipe-id="chocolate-peanut-butter-energy-bites"
+            class="recipe-card bg-surface-card border border-outline rounded-card overflow-hidden flex flex-col"
+          >
+            <div class="relative w-full aspect-[16/10] bg-surface-input overflow-hidden">
+              <img
+                src="images/recipe_lava_cake.jpg"
+                alt="Chocolate peanut butter energy bites"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-md left-md inline-flex items-center gap-xs bg-surface/90 text-on-surface px-md py-xs rounded-full border border-outline font-label text-label-sm tabular-nums">
+                <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">schedule</span>
+                <span data-design-text-token="label-sm">15 mins</span>
+              </span>
+              <button
+                type="button"
+                aria-label="Bookmark Chocolate Peanut Butter Energy Bites"
+                aria-pressed="false"
+                class="bookmark-btn absolute top-md right-md inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface/90 border border-outline text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_border</span>
+              </button>
+            </div>
+            <a href="recipe.html" class="p-lg flex flex-col gap-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <div class="flex items-center gap-sm text-muted font-label text-label-sm tabular-nums">
+                <span data-design-text-token="label-sm">Easy</span>
+                <span aria-hidden="true">&middot;</span>
+                <span data-design-text-token="label-sm">120 kcal</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface-card text-balance" data-design-text-token="title-md">Chocolate Peanut Butter Energy Bites</h3>
+            </a>
+          </article>
+
+          <article data-category="Grill" data-title="smoky grilled steak fajita skewers" data-recipe-id="smoky-charred-steak-tacos" class="recipe-card bg-surface-card border border-outline rounded-card overflow-hidden flex flex-col">
+            <div class="relative w-full aspect-[16/10] bg-surface-input overflow-hidden"><img src="images/recipe_herb_chicken_skillet.jpg" alt="Smoky grilled steak fajita skewers" class="w-full h-full object-cover"/>
+              <span class="absolute top-md left-md inline-flex items-center gap-xs bg-surface/90 px-md py-xs rounded-full border border-outline font-label text-label-sm"><span class="material-symbols-outlined text-primary text-body-md">schedule</span><span>18 mins</span></span>
+              <button type="button" aria-label="Bookmark Smoky Grilled Steak Fajita Skewers" aria-pressed="false" class="bookmark-btn absolute top-md right-md inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface/90 border border-outline text-on-surface"><span class="material-symbols-outlined text-title-md">bookmark_border</span></button>
+            </div>
+            <a href="recipe.html" class="p-lg flex flex-col gap-xs"><div class="flex items-center gap-sm text-muted font-label text-label-sm"><span>Easy</span><span>&middot;</span><span>450 kcal</span></div><h3 class="font-title text-title-md text-on-surface-card">Smoky Grilled Steak Fajita Skewers</h3></a>
+          </article>
+
+          <article data-category="Breakfast" data-title="berry banana overnight oats" data-recipe-id="berry-banana-overnight-oats" class="recipe-card bg-surface-card border border-outline rounded-card overflow-hidden flex flex-col">
+            <div class="relative w-full aspect-[16/10] bg-surface-input overflow-hidden"><img src="images/recipe_lava_cake.jpg" alt="Berry banana overnight oats" class="w-full h-full object-cover"/>
+              <span class="absolute top-md left-md inline-flex items-center gap-xs bg-surface/90 px-md py-xs rounded-full border border-outline font-label text-label-sm"><span class="material-symbols-outlined text-primary text-body-md">schedule</span><span>10 mins + chill</span></span>
+              <button type="button" aria-label="Bookmark Berry Banana Overnight Oats" aria-pressed="false" class="bookmark-btn absolute top-md right-md inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface/90 border border-outline text-on-surface"><span class="material-symbols-outlined text-title-md">bookmark_border</span></button>
+            </div>
+            <a href="recipe.html" class="p-lg flex flex-col gap-xs"><div class="flex items-center gap-sm text-muted font-label text-label-sm"><span>Easy</span><span>&middot;</span><span>340 kcal</span></div><h3 class="font-title text-title-md text-on-surface-card">Berry Banana Overnight Oats</h3></a>
+          </article>
+
+          <article data-category="Salads" data-title="crispy chickpea avocado salad" data-recipe-id="crispy-chickpea-avocado-salad" class="recipe-card bg-surface-card border border-outline rounded-card overflow-hidden flex flex-col">
+            <div class="relative w-full aspect-[16/10] bg-surface-input overflow-hidden"><img src="images/recipe_teriyaki_bowl.jpg" alt="Crispy chickpea avocado salad" class="w-full h-full object-cover"/>
+              <span class="absolute top-md left-md inline-flex items-center gap-xs bg-surface/90 px-md py-xs rounded-full border border-outline font-label text-label-sm"><span class="material-symbols-outlined text-primary text-body-md">schedule</span><span>25 mins</span></span>
+              <button type="button" aria-label="Bookmark Crispy Chickpea Avocado Salad" aria-pressed="false" class="bookmark-btn absolute top-md right-md inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface/90 border border-outline text-on-surface"><span class="material-symbols-outlined text-title-md">bookmark_border</span></button>
+            </div>
+            <a href="recipe.html" class="p-lg flex flex-col gap-xs"><div class="flex items-center gap-sm text-muted font-label text-label-sm"><span>Easy</span><span>&middot;</span><span>390 kcal</span></div><h3 class="font-title text-title-md text-on-surface-card">Crispy Chickpea Avocado Salad</h3></a>
+          </article>
+
+          <article data-category="Soups" data-title="creamy tomato basil soup" data-recipe-id="creamy-tomato-basil-soup" class="recipe-card bg-surface-card border border-outline rounded-card overflow-hidden flex flex-col">
+            <div class="relative w-full aspect-[16/10] bg-surface-input overflow-hidden"><img src="images/recipe_garlic_salmon.jpg" alt="Creamy tomato basil soup" class="w-full h-full object-cover"/>
+              <span class="absolute top-md left-md inline-flex items-center gap-xs bg-surface/90 px-md py-xs rounded-full border border-outline font-label text-label-sm"><span class="material-symbols-outlined text-primary text-body-md">schedule</span><span>30 mins</span></span>
+              <button type="button" aria-label="Bookmark Creamy Tomato Basil Soup" aria-pressed="false" class="bookmark-btn absolute top-md right-md inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface/90 border border-outline text-on-surface"><span class="material-symbols-outlined text-title-md">bookmark_border</span></button>
+            </div>
+            <a href="recipe.html" class="p-lg flex flex-col gap-xs"><div class="flex items-center gap-sm text-muted font-label text-label-sm"><span>Easy</span><span>&middot;</span><span>280 kcal</span></div><h3 class="font-title text-title-md text-on-surface-card">Creamy Tomato Basil Soup</h3></a>
+          </article>
+
+          <article data-category="Seafood" data-title="lemon garlic shrimp pasta" data-recipe-id="lemon-garlic-shrimp-pasta" class="recipe-card bg-surface-card border border-outline rounded-card overflow-hidden flex flex-col">
+            <div class="relative w-full aspect-[16/10] bg-surface-input overflow-hidden"><img src="images/recipe_garlic_salmon.jpg" alt="Lemon garlic shrimp pasta" class="w-full h-full object-cover"/>
+              <span class="absolute top-md left-md inline-flex items-center gap-xs bg-surface/90 px-md py-xs rounded-full border border-outline font-label text-label-sm"><span class="material-symbols-outlined text-primary text-body-md">schedule</span><span>25 mins</span></span>
+              <button type="button" aria-label="Bookmark Lemon Garlic Shrimp Pasta" aria-pressed="false" class="bookmark-btn absolute top-md right-md inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface/90 border border-outline text-on-surface"><span class="material-symbols-outlined text-title-md">bookmark_border</span></button>
+            </div>
+            <a href="recipe.html" class="p-lg flex flex-col gap-xs"><div class="flex items-center gap-sm text-muted font-label text-label-sm"><span>Easy</span><span>&middot;</span><span>470 kcal</span></div><h3 class="font-title text-title-md text-on-surface-card">Lemon Garlic Shrimp Pasta</h3></a>
+          </article>
+
+          <article data-category="Vegetarian" data-title="roasted vegetable grain bowl" data-recipe-id="roasted-vegetable-grain-bowl" class="recipe-card bg-surface-card border border-outline rounded-card overflow-hidden flex flex-col">
+            <div class="relative w-full aspect-[16/10] bg-surface-input overflow-hidden"><img src="images/recipe_teriyaki_bowl.jpg" alt="Roasted vegetable grain bowl" class="w-full h-full object-cover"/>
+              <span class="absolute top-md left-md inline-flex items-center gap-xs bg-surface/90 px-md py-xs rounded-full border border-outline font-label text-label-sm"><span class="material-symbols-outlined text-primary text-body-md">schedule</span><span>35 mins</span></span>
+              <button type="button" aria-label="Bookmark Roasted Vegetable Grain Bowl" aria-pressed="false" class="bookmark-btn absolute top-md right-md inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface/90 border border-outline text-on-surface"><span class="material-symbols-outlined text-title-md">bookmark_border</span></button>
+            </div>
+            <a href="recipe.html" class="p-lg flex flex-col gap-xs"><div class="flex items-center gap-sm text-muted font-label text-label-sm"><span>Easy</span><span>&middot;</span><span>430 kcal</span></div><h3 class="font-title text-title-md text-on-surface-card">Roasted Vegetable Grain Bowl</h3></a>
+          </article>
+
+          <article data-category="Bowls" data-title="coconut chickpea curry" data-recipe-id="coconut-chickpea-curry" class="recipe-card bg-surface-card border border-outline rounded-card overflow-hidden flex flex-col">
+            <div class="relative w-full aspect-[16/10] bg-surface-input overflow-hidden"><img src="images/recipe_teriyaki_bowl.jpg" alt="Coconut chickpea curry" class="w-full h-full object-cover"/>
+              <span class="absolute top-md left-md inline-flex items-center gap-xs bg-surface/90 px-md py-xs rounded-full border border-outline font-label text-label-sm"><span class="material-symbols-outlined text-primary text-body-md">schedule</span><span>30 mins</span></span>
+              <button type="button" aria-label="Bookmark Coconut Chickpea Curry" aria-pressed="false" class="bookmark-btn absolute top-md right-md inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface/90 border border-outline text-on-surface"><span class="material-symbols-outlined text-title-md">bookmark_border</span></button>
+            </div>
+            <a href="recipe.html" class="p-lg flex flex-col gap-xs"><div class="flex items-center gap-sm text-muted font-label text-label-sm"><span>Easy</span><span>&middot;</span><span>410 kcal</span></div><h3 class="font-title text-title-md text-on-surface-card">Coconut Chickpea Curry</h3></a>
+          </article>
+
+          <article data-category="Quick 15m" data-title="quick black bean tacos" data-recipe-id="quick-black-bean-tacos" class="recipe-card bg-surface-card border border-outline rounded-card overflow-hidden flex flex-col">
+            <div class="relative w-full aspect-[16/10] bg-surface-input overflow-hidden"><img src="images/recipe_herb_chicken_skillet.jpg" alt="Quick black bean tacos" class="w-full h-full object-cover"/>
+              <span class="absolute top-md left-md inline-flex items-center gap-xs bg-surface/90 px-md py-xs rounded-full border border-outline font-label text-label-sm"><span class="material-symbols-outlined text-primary text-body-md">schedule</span><span>15 mins</span></span>
+              <button type="button" aria-label="Bookmark Quick Black Bean Tacos" aria-pressed="false" class="bookmark-btn absolute top-md right-md inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface/90 border border-outline text-on-surface"><span class="material-symbols-outlined text-title-md">bookmark_border</span></button>
+            </div>
+            <a href="recipe.html" class="p-lg flex flex-col gap-xs"><div class="flex items-center gap-sm text-muted font-label text-label-sm"><span>Easy</span><span>&middot;</span><span>360 kcal</span></div><h3 class="font-title text-title-md text-on-surface-card">Quick Black Bean Tacos</h3></a>
+          </article>
+
+        </div>
+
+        <p id="empty-state" hidden class="py-2xl text-center font-body text-body-md text-muted" data-design-text-token="body-md">
+          No matching recipes found. Try another craving or category.
+        </p>
+      </section>
+
+    </main>
+
+    <!-- Persistent Bottom Navigation Bar -->
+    <nav
+      aria-label="Primary navigation"
+      class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-surface-card border-t border-outline px-lg py-sm"
+    >
+      <ul class="grid grid-cols-4 items-center">
+        <li>
+          <a
+            href="index.html"
+            aria-current="page"
+            class="flex flex-col items-center justify-center gap-xs py-xs text-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+          >
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">home</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a
+            href="ingredients.html"
+            class="flex flex-col items-center justify-center gap-xs py-xs text-muted hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+          >
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">kitchen</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Pantry</span>
+          </a>
+        </li>
+        <li>
+          <a
+            href="recipe.html"
+            class="flex flex-col items-center justify-center gap-xs py-xs text-muted hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+          >
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Recipe</span>
+          </a>
+        </li>
+        <li>
+          <a
+            href="saved.html"
+            class="flex flex-col items-center justify-center gap-xs py-xs text-muted hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+          >
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bookmark</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Saved</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const chips = document.querySelectorAll('.category-chip');
+      const recipeGrid = document.getElementById('recipe-grid');
+      const cards = Array.from(recipeGrid.querySelectorAll('.recipe-card'));
+      const originalGroup = document.createElement('div');
+      originalGroup.className = 'recipe-marquee-group';
+      originalGroup.setAttribute('role', 'group');
+      originalGroup.setAttribute('aria-label', 'Featured recipes');
+      cards.forEach((card) => originalGroup.appendChild(card));
+
+      const duplicateGroup = originalGroup.cloneNode(true);
+      duplicateGroup.classList.add('recipe-marquee-clone');
+      duplicateGroup.setAttribute('aria-hidden', 'true');
+      duplicateGroup.setAttribute('inert', '');
+      duplicateGroup.querySelectorAll('a, button, [tabindex]').forEach((element) => {
+        element.setAttribute('tabindex', '-1');
+      });
+      duplicateGroup.querySelectorAll('button').forEach((button) => {
+        button.disabled = true;
+      });
+      const secondDuplicateGroup = duplicateGroup.cloneNode(true);
+      const duplicateCardGroups = [
+        Array.from(duplicateGroup.querySelectorAll('.recipe-card')),
+        Array.from(secondDuplicateGroup.querySelectorAll('.recipe-card')),
+      ];
+
+      const marqueeTrack = document.createElement('div');
+      marqueeTrack.className = 'recipe-marquee-track';
+      marqueeTrack.append(originalGroup, duplicateGroup, secondDuplicateGroup);
+      recipeGrid.className = 'recipe-marquee-viewport';
+      recipeGrid.setAttribute('role', 'region');
+      recipeGrid.setAttribute('aria-label', 'Featured recipes');
+      recipeGrid.setAttribute('aria-roledescription', 'carousel');
+      recipeGrid.replaceChildren(marqueeTrack);
+
+      const searchInput = document.getElementById('search-input-01');
+      const searchForm = document.getElementById('recipe-search-form');
+      const countEl = document.getElementById('recipe-count');
+      const emptyEl = document.getElementById('empty-state');
+      let activeCategory = 'All';
+
+      function applyFilters() {
+        const query = (searchInput.value || '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach((card, index) => {
+          const categories = (card.dataset.category || '').split(',');
+          const title = (card.dataset.title || '').toLowerCase();
+          const matchesCategory = activeCategory === 'All' || categories.includes(activeCategory);
+          const matchesQuery = !query || title.includes(query);
+          const show = matchesCategory && matchesQuery;
+          card.hidden = !show;
+          duplicateCardGroups.forEach((group) => {
+            group[index].hidden = !show;
+          });
+          if (show) visibleCount += 1;
+        });
+
+        countEl.textContent = visibleCount === 1 ? '1 dish' : visibleCount + ' dishes';
+        emptyEl.hidden = visibleCount > 0;
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeCategory = chip.dataset.category || 'All';
+          chips.forEach((c) => {
+            const isActive = c === chip;
+            c.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            c.classList.toggle('bg-primary', isActive);
+            c.classList.toggle('text-on-primary', isActive);
+            c.classList.toggle('bg-surface-card', !isActive);
+            c.classList.toggle('border', !isActive);
+            c.classList.toggle('border-outline', !isActive);
+            c.classList.toggle('text-muted', !isActive);
+          });
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+      searchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        applyFilters();
+      });
+
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragStartScroll = 0;
+      let dragMoved = false;
+      let suppressClick = false;
+      let isPointerOver = false;
+      let previousFrameTime = 0;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      function loopWidth() {
+        return originalGroup.getBoundingClientRect().width;
+      }
+
+      function wrapScrollLeft(value, width) {
+        return width > 0 ? ((value % width) + width) % width : 0;
+      }
+
+      recipeGrid.addEventListener('pointerenter', () => {
+        isPointerOver = true;
+      });
+      recipeGrid.addEventListener('pointerleave', (event) => {
+        if (event.relatedTarget instanceof Node && recipeGrid.contains(event.relatedTarget)) {
+          return;
+        }
+        isPointerOver = false;
+      });
+
+      recipeGrid.addEventListener('pointerdown', (event) => {
+        if (event.pointerType === 'mouse' && event.button !== 0) return;
+        if (event.target.closest('a, button, input')) return;
+        const width = loopWidth();
+        isDragging = true;
+        dragMoved = false;
+        dragStartX = event.clientX;
+        dragStartScroll = wrapScrollLeft(recipeGrid.scrollLeft, width);
+        recipeGrid.classList.add('is-dragging');
+        recipeGrid.setPointerCapture(event.pointerId);
+      });
+
+      recipeGrid.addEventListener('pointermove', (event) => {
+        if (!isDragging) return;
+        const delta = dragStartX - event.clientX;
+        if (Math.abs(delta) > 4) dragMoved = true;
+        if (dragMoved) {
+          recipeGrid.scrollLeft = wrapScrollLeft(dragStartScroll + delta, loopWidth());
+        }
+      });
+
+      function endDrag() {
+        if (!isDragging) return;
+        isDragging = false;
+        recipeGrid.classList.remove('is-dragging');
+        if (dragMoved) {
+          suppressClick = true;
+          window.setTimeout(() => {
+            suppressClick = false;
+          }, 0);
+        }
+      }
+
+      recipeGrid.addEventListener('pointerup', endDrag);
+      recipeGrid.addEventListener('pointercancel', endDrag);
+      recipeGrid.addEventListener('click', (event) => {
+        if (!suppressClick) return;
+        event.preventDefault();
+        event.stopPropagation();
+        suppressClick = false;
+      }, true);
+
+      function animateCarousel(timestamp) {
+        const elapsed = previousFrameTime
+          ? Math.min(timestamp - previousFrameTime, 50)
+          : 0;
+        previousFrameTime = timestamp;
+
+        const width = loopWidth();
+        if (!isDragging && !isPointerOver && !reducedMotion.matches && width > 0) {
+          recipeGrid.scrollLeft = wrapScrollLeft(
+            recipeGrid.scrollLeft + elapsed * 42 / 1000,
+            width,
+          );
+        }
+        window.requestAnimationFrame(animateCarousel);
+      }
+
+      window.requestAnimationFrame(animateCarousel);
+
+      const recipeCatalog = {
+        'garlic-butter-herb-chicken': {title:'Garlic Butter Herb Chicken Skillet',cookTime:'25 mins',servings:'2 servings',difficulty:'Easy',calories:'420 kcal',ingredients:[['Chicken breast fillets','2 pcs (340 g)'],['Garlic cloves, minced','4 cloves'],['Fresh baby spinach','2 cups'],['Unsalted butter','2 tbsp'],['Extra-virgin olive oil','1 tbsp'],['Fresh thyme & parsley','1 tbsp'],['Fresh lemon juice','1 tbsp']],steps:['Pat the chicken dry and season both sides.','Sear in olive oil for 5-6 minutes per side.','Lower heat, add butter, garlic, and thyme. Toss in spinach.','Finish with lemon juice and serve hot.']},
+        'spicy-chili-garlic-rigatoni': {title:'Spicy Chili Garlic Rigatoni',cookTime:'20 mins',servings:'2 servings',difficulty:'Easy',calories:'510 kcal',ingredients:[['Rigatoni pasta','220 g'],['Cherry tomatoes','1.5 cups'],['Garlic cloves, sliced','5 cloves'],['Crushed red pepper flakes','1 tsp'],['Parmesan cheese','1/2 cup'],['Olive oil','2 tbsp']],steps:['Boil rigatoni until al dente and reserve pasta water.','Saute garlic and chili flakes in olive oil.','Add tomatoes, then toss with pasta and reserved water.','Stir in Parmesan and serve.']},
+        'charred-miso-salmon-bowl': {title:'Charred Miso Salmon Power Bowl',cookTime:'22 mins',servings:'2 servings',difficulty:'Medium',calories:'480 kcal',ingredients:[['Salmon fillets','2'],['White miso paste','2 tbsp'],['Steamed jasmine rice','2 cups'],['Avocado, sliced','1'],['Shelled edamame','1/2 cup'],['Sesame seeds','1 tsp']],steps:['Brush salmon with miso paste.','Pan-sear or broil until caramelized and flaky.','Divide rice into bowls and add avocado and edamame.','Top with salmon and sesame seeds.']},
+        'smoky-charred-steak-tacos': {title:'Smoky Grilled Steak Fajita Skewers',cookTime:'18 mins',servings:'3 servings',difficulty:'Easy',calories:'450 kcal',ingredients:[['Flank steak, cubed','400 g'],['Bell peppers','2'],['Red onion','1'],['Smoked paprika & cumin','2 tsp'],['Lime juice','2 tbsp']],steps:['Season steak and vegetables.','Thread onto skewers and grill over high heat.','Rest and serve with lime.']},
+        'berry-banana-overnight-oats': {title:'Berry Banana Overnight Oats',cookTime:'10 mins + chill',servings:'2 servings',difficulty:'Easy',calories:'340 kcal',ingredients:[['Rolled oats','1 cup'],['Milk','1 cup'],['Greek yogurt','1/2 cup'],['Banana','1'],['Mixed berries','1/2 cup'],['Maple syrup','1 tbsp']],steps:['Mix oats, milk, yogurt, and maple syrup.','Refrigerate for at least 4 hours or overnight.','Top with banana and berries.']},
+        'crispy-chickpea-avocado-salad': {title:'Crispy Chickpea Avocado Salad',cookTime:'25 mins',servings:'2 servings',difficulty:'Easy',calories:'390 kcal',ingredients:[['Chickpeas','1 can'],['Ripe avocado','1'],['Mixed greens','3 cups'],['Cucumber','1/2'],['Lemon juice','1 tbsp'],['Ground cumin','1/2 tsp']],steps:['Roast seasoned chickpeas at 425°F until crisp.','Arrange greens, cucumber, and avocado.','Add chickpeas and dress with lemon juice.']},
+        'creamy-tomato-basil-soup': {title:'Creamy Tomato Basil Soup',cookTime:'30 mins',servings:'4 servings',difficulty:'Easy',calories:'280 kcal',ingredients:[['Ripe tomatoes','800 g'],['Yellow onion','1'],['Garlic','3 cloves'],['Vegetable broth','3 cups'],['Heavy cream','1/2 cup'],['Fresh basil','1 handful']],steps:['Soften onion, then add garlic.','Simmer tomatoes and broth for 20 minutes.','Blend until smooth and stir in cream and basil.']},
+        'lemon-garlic-shrimp-pasta': {title:'Lemon Garlic Shrimp Pasta',cookTime:'25 mins',servings:'2 servings',difficulty:'Easy',calories:'470 kcal',ingredients:[['Linguine','200 g'],['Peeled shrimp','250 g'],['Garlic','3 cloves'],['Lemon','1'],['Butter','2 tbsp'],['Parsley','2 tbsp']],steps:['Cook linguine until al dente.','Cook garlic and shrimp in butter.','Add lemon, pasta, and parsley; toss to serve.']},
+        'roasted-vegetable-grain-bowl': {title:'Roasted Vegetable Grain Bowl',cookTime:'35 mins',servings:'2 servings',difficulty:'Easy',calories:'430 kcal',ingredients:[['Quinoa','1 cup'],['Sweet potato','1 medium'],['Broccoli','2 cups'],['Tahini','2 tbsp'],['Lemon juice','1 tbsp'],['Pumpkin seeds','1 tbsp']],steps:['Cook quinoa.','Roast sweet potato and broccoli.','Whisk tahini sauce and assemble the bowl.']},
+        'coconut-chickpea-curry': {title:'Coconut Chickpea Curry',cookTime:'30 mins',servings:'4 servings',difficulty:'Easy',calories:'410 kcal',ingredients:[['Chickpeas','2 cans'],['Coconut milk','1 can'],['Crushed tomatoes','1 can'],['Yellow onion','1'],['Curry powder','2 tbsp'],['Basmati rice','2 cups cooked']],steps:['Cook onion and curry powder.','Add chickpeas, coconut milk, and tomatoes.','Simmer for 20 minutes and serve over rice.']},
+        'chocolate-peanut-butter-energy-bites': {title:'Chocolate Peanut Butter Energy Bites',cookTime:'15 mins',servings:'12 bites',difficulty:'Easy',calories:'120 kcal',ingredients:[['Rolled oats','1 cup'],['Peanut butter','1/2 cup'],['Honey','1/3 cup'],['Dark chocolate chips','1/4 cup'],['Ground flaxseed','2 tbsp'],['Vanilla','1/2 tsp']],steps:['Mix all ingredients until combined.','Chill for 15 minutes.','Roll into 12 bites and refrigerate.']},
+        'quick-black-bean-tacos': {title:'Quick Black Bean Tacos',cookTime:'15 mins',servings:'2 servings',difficulty:'Easy',calories:'360 kcal',ingredients:[['Black beans','1 can'],['Corn tortillas','6'],['Avocado','1'],['Ground cumin','1 tsp'],['Lime','1'],['Red cabbage','1 cup']],steps:['Warm beans with cumin.','Heat tortillas.','Fill with beans, cabbage, avocado, and lime.']}
+      };
+
+      originalGroup.querySelectorAll('a[href="recipe.html"]').forEach((link) => {
+        link.addEventListener('click', () => {
+          const card = link.closest('.recipe-card');
+          const id = card && card.dataset.recipeId;
+          const recipe = id ? recipeCatalog[id] : null;
+          if (recipe) {
+            localStorage.setItem('cooksmart_active_recipe', JSON.stringify({
+              ...recipe,
+              id,
+              category: card.dataset.category,
+              ingredients: recipe.ingredients.map(([name, quantity]) => ({name, quantity}))
+            }));
+          }
+        });
+      });
+
+      originalGroup.querySelectorAll('.bookmark-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isSaved = btn.getAttribute('aria-pressed') === 'true';
+          const nextSaved = !isSaved;
+          btn.setAttribute('aria-pressed', nextSaved ? 'true' : 'false');
+          const icon = btn.querySelector('.material-symbols-outlined');
+          if (icon) {
+            icon.textContent = nextSaved ? 'bookmark' : 'bookmark_border';
+            icon.style.fontVariationSettings = nextSaved ? "'FILL' 1" : "'FILL' 0";
+          }
+          btn.classList.toggle('text-primary', nextSaved);
+          btn.classList.toggle('text-on-surface', !nextSaved);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
+
+

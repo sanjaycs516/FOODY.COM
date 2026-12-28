@@ -1,0 +1,485 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CookSmart â€” Pantry</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-surface flex flex-col pb-40">
+
+    <!-- Top Header -->
+    <header class="px-xl pt-xl pb-lg flex flex-col gap-md">
+      <div class="flex items-center justify-between">
+        <a
+          href="index.html"
+          aria-label="Back to Home"
+          class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-card border border-outline text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <span class="font-label text-label-sm text-muted tabular-nums" id="selected-count" data-design-text-token="label-sm">3 selected</span>
+      </div>
+
+      <div class="flex flex-col gap-xs">
+        <h1 class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">What's in your kitchen?</h1>
+        <p class="font-body text-body-md text-muted text-pretty" data-design-text-token="body-md">Add ingredients you have and let CookSmart craft a recipe.</p>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-2xl px-xl">
+
+      <!-- Ingredient Input Row -->
+      <section aria-label="Add ingredient">
+        <form id="ingredient-form" class="flex items-center gap-sm">
+          <div class="flex-1 flex items-center bg-surface-input border border-outline rounded-input px-lg py-md focus-within:border-primary transition-colors duration-state-change ease-state-change">
+            <input
+              id="ingredient-input"
+              type="text"
+              aria-label="Type an ingredient"
+              placeholder="Type an ingredient, e.g. chicken, garlic..."
+              class="w-full bg-transparent border-0 p-0 font-body text-body-md text-on-surface-input placeholder:text-muted focus:ring-0 focus:outline-none"
+            />
+          </div>
+          <!-- COMPONENT: button-primary -->
+          <button
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            type="submit"
+            class="inline-flex items-center justify-center gap-xs bg-primary text-on-primary hover:bg-primary-hover px-lg py-md rounded-input font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <span data-design-text-token="label-lg">+ Add</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Selected Ingredients Section -->
+      <section class="flex flex-col gap-md" aria-labelledby="selected-heading">
+        <div class="flex items-baseline justify-between gap-md">
+          <h2 id="selected-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Your Ingredients</h2>
+          <button
+            id="clear-ingredients-btn"
+            type="button"
+            class="font-label text-label-sm text-muted hover:text-on-surface transition-colors duration-state-change ease-state-change"
+          >
+            <span data-design-text-token="label-sm">Clear all</span>
+          </button>
+        </div>
+
+        <div id="selected-ingredients" class="flex flex-wrap items-center gap-sm">
+          <!-- COMPONENT: chip-input -->
+          <span
+            data-component-id="chip-input"
+            data-component-type="chip"
+            data-component-variant="input"
+            data-ingredient="Chicken Breast"
+            class="selected-chip inline-flex items-center gap-xs px-md py-sm rounded-full bg-surface-card border border-primary text-on-surface font-label text-label-sm"
+          >
+            <span data-design-text-token="label-sm">Chicken Breast</span>
+            <button type="button" aria-label="Remove Chicken Breast" class="remove-chip inline-flex items-center justify-center text-muted hover:text-on-surface">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+            </button>
+          </span>
+
+          <span
+            data-component-id="chip-input"
+            data-component-type="chip"
+            data-component-variant="input"
+            data-ingredient="Garlic"
+            class="selected-chip inline-flex items-center gap-xs px-md py-sm rounded-full bg-surface-card border border-primary text-on-surface font-label text-label-sm"
+          >
+            <span data-design-text-token="label-sm">Garlic</span>
+            <button type="button" aria-label="Remove Garlic" class="remove-chip inline-flex items-center justify-center text-muted hover:text-on-surface">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+            </button>
+          </span>
+
+          <span
+            data-component-id="chip-input"
+            data-component-type="chip"
+            data-component-variant="input"
+            data-ingredient="Spinach"
+            class="selected-chip inline-flex items-center gap-xs px-md py-sm rounded-full bg-surface-card border border-primary text-on-surface font-label text-label-sm"
+          >
+            <span data-design-text-token="label-sm">Spinach</span>
+            <button type="button" aria-label="Remove Spinach" class="remove-chip inline-flex items-center justify-center text-muted hover:text-on-surface">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+            </button>
+          </span>
+        </div>
+
+        <p id="empty-ingredients" hidden class="font-body text-body-md text-muted" data-design-text-token="body-md">
+          No ingredients added yet. Tap a staple below or type your own.
+        </p>
+      </section>
+
+      <!-- Quick Add Staples -->
+      <section class="flex flex-col gap-md" aria-labelledby="staples-heading">
+        <h2 id="staples-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Quick Add Staples</h2>
+        <div id="staple-chips" class="flex flex-wrap items-center gap-sm">
+          <button
+            data-component-id="chip-filter"
+            data-component-type="chip"
+            data-component-variant="filter"
+            data-staple="Chicken Breast"
+            type="button"
+            aria-pressed="true"
+            class="staple-chip inline-flex items-center gap-xs px-md py-sm rounded-full bg-surface-input border border-outline text-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change"
+          >
+            <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">check</span>
+            <span data-design-text-token="label-sm">Chicken Breast</span>
+          </button>
+
+          <button
+            data-component-id="chip-filter"
+            data-component-type="chip"
+            data-component-variant="filter"
+            data-staple="Garlic"
+            type="button"
+            aria-pressed="true"
+            class="staple-chip inline-flex items-center gap-xs px-md py-sm rounded-full bg-surface-input border border-outline text-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change"
+          >
+            <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">check</span>
+            <span data-design-text-token="label-sm">Garlic</span>
+          </button>
+
+          <button
+            data-component-id="chip-filter"
+            data-component-type="chip"
+            data-component-variant="filter"
+            data-staple="Spinach"
+            type="button"
+            aria-pressed="true"
+            class="staple-chip inline-flex items-center gap-xs px-md py-sm rounded-full bg-surface-input border border-outline text-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change"
+          >
+            <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">check</span>
+            <span data-design-text-token="label-sm">Spinach</span>
+          </button>
+
+          <button
+            data-component-id="chip-filter"
+            data-component-type="chip"
+            data-component-variant="filter"
+            data-staple="Pasta"
+            type="button"
+            aria-pressed="false"
+            class="staple-chip inline-flex items-center gap-xs px-md py-sm rounded-full bg-surface-card border border-outline text-on-surface hover:border-primary font-label text-label-sm transition-colors duration-state-change ease-state-change"
+          >
+            <span class="material-symbols-outlined text-body-md text-muted" aria-hidden="true">add</span>
+            <span data-design-text-token="label-sm">Pasta</span>
+          </button>
+
+          <button
+            data-component-id="chip-filter"
+            data-component-type="chip"
+            data-component-variant="filter"
+            data-staple="Olive Oil"
+            type="button"
+            aria-pressed="false"
+            class="staple-chip inline-flex items-center gap-xs px-md py-sm rounded-full bg-surface-card border border-outline text-on-surface hover:border-primary font-label text-label-sm transition-colors duration-state-change ease-state-change"
+          >
+            <span class="material-symbols-outlined text-body-md text-muted" aria-hidden="true">add</span>
+            <span data-design-text-token="label-sm">Olive Oil</span>
+          </button>
+
+          <button
+            data-component-id="chip-filter"
+            data-component-type="chip"
+            data-component-variant="filter"
+            data-staple="Cherry Tomatoes"
+            type="button"
+            aria-pressed="false"
+            class="staple-chip inline-flex items-center gap-xs px-md py-sm rounded-full bg-surface-card border border-outline text-on-surface hover:border-primary font-label text-label-sm transition-colors duration-state-change ease-state-change"
+          >
+            <span class="material-symbols-outlined text-body-md text-muted" aria-hidden="true">add</span>
+            <span data-design-text-token="label-sm">Cherry Tomatoes</span>
+          </button>
+
+          <button
+            data-component-id="chip-filter"
+            data-component-type="chip"
+            data-component-variant="filter"
+            data-staple="Eggs"
+            type="button"
+            aria-pressed="false"
+            class="staple-chip inline-flex items-center gap-xs px-md py-sm rounded-full bg-surface-card border border-outline text-on-surface hover:border-primary font-label text-label-sm transition-colors duration-state-change ease-state-change"
+          >
+            <span class="material-symbols-outlined text-body-md text-muted" aria-hidden="true">add</span>
+            <span data-design-text-token="label-sm">Eggs</span>
+          </button>
+
+          <button
+            data-component-id="chip-filter"
+            data-component-type="chip"
+            data-component-variant="filter"
+            data-staple="Parmesan"
+            type="button"
+            aria-pressed="false"
+            class="staple-chip inline-flex items-center gap-xs px-md py-sm rounded-full bg-surface-card border border-outline text-on-surface hover:border-primary font-label text-label-sm transition-colors duration-state-change ease-state-change"
+          >
+            <span class="material-symbols-outlined text-body-md text-muted" aria-hidden="true">add</span>
+            <span data-design-text-token="label-sm">Parmesan</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Optional Preferences -->
+      <section class="bg-surface-card border border-outline rounded-card p-lg flex flex-col gap-lg" aria-labelledby="preferences-heading">
+        <h2 id="preferences-heading" class="font-title text-title-md text-on-surface-card" data-design-text-token="title-md">Preferences</h2>
+
+        <div class="flex flex-col gap-sm">
+          <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Cook Time</span>
+          <div class="flex flex-wrap items-center gap-sm" role="group" aria-label="Cook Time">
+            <button
+              type="button"
+              data-pref-group="time"
+              aria-pressed="true"
+              class="pref-pill inline-flex items-center justify-center px-lg py-sm rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change"
+            >
+              <span data-design-text-token="label-sm">Under 20m</span>
+            </button>
+            <button
+              type="button"
+              data-pref-group="time"
+              aria-pressed="false"
+              class="pref-pill inline-flex items-center justify-center px-lg py-sm rounded-full bg-surface-input border border-outline text-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change"
+            >
+              <span data-design-text-token="label-sm">30m</span>
+            </button>
+            <button
+              type="button"
+              data-pref-group="time"
+              aria-pressed="false"
+              class="pref-pill inline-flex items-center justify-center px-lg py-sm rounded-full bg-surface-input border border-outline text-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change"
+            >
+              <span data-design-text-token="label-sm">Any</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-sm">
+          <span class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Diet</span>
+          <div class="flex flex-wrap items-center gap-sm" role="group" aria-label="Dietary preference">
+            <button
+              type="button"
+              data-pref-group="diet"
+              aria-pressed="true"
+              class="pref-pill inline-flex items-center justify-center px-lg py-sm rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change"
+            >
+              <span data-design-text-token="label-sm">High Protein</span>
+            </button>
+            <button
+              type="button"
+              data-pref-group="diet"
+              aria-pressed="false"
+              class="pref-pill inline-flex items-center justify-center px-lg py-sm rounded-full bg-surface-input border border-outline text-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change"
+            >
+              <span data-design-text-token="label-sm">Vegetarian</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom CTA Dock above Tab Bar -->
+    <div class="fixed bottom-16 inset-x-0 z-20 max-w-md mx-auto px-xl py-md bg-surface/95 border-t border-outline">
+      <a
+        href="recipe.html"
+        data-component-id="button-primary"
+        data-component-type="button"
+        data-component-variant="primary"
+        class="w-full inline-flex items-center justify-center gap-sm bg-primary text-on-primary hover:bg-primary-hover px-xl py-lg rounded-input font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      >
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+        <span data-design-text-token="label-lg">Generate Recipe</span>
+      </a>
+    </div>
+
+    <!-- Persistent Bottom Navigation Bar -->
+    <nav
+      aria-label="Primary navigation"
+      class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-surface-card border-t border-outline px-lg py-sm"
+    >
+      <ul class="grid grid-cols-4 items-center">
+        <li>
+          <a
+            href="index.html"
+            class="flex flex-col items-center justify-center gap-xs py-xs text-muted hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+          >
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a
+            href="ingredients.html"
+            aria-current="page"
+            class="flex flex-col items-center justify-center gap-xs py-xs text-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+          >
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">kitchen</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Pantry</span>
+          </a>
+        </li>
+        <li>
+          <a
+            href="recipe.html"
+            class="flex flex-col items-center justify-center gap-xs py-xs text-muted hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+          >
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Recipe</span>
+          </a>
+        </li>
+        <li>
+          <a
+            href="saved.html"
+            class="flex flex-col items-center justify-center gap-xs py-xs text-muted hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+          >
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bookmark</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Saved</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('ingredient-form');
+      const input = document.getElementById('ingredient-input');
+      const selectedContainer = document.getElementById('selected-ingredients');
+      const emptyEl = document.getElementById('empty-ingredients');
+      const countEl = document.getElementById('selected-count');
+      const clearBtn = document.getElementById('clear-ingredients-btn');
+      const stapleChips = document.querySelectorAll('.staple-chip');
+
+      function updateState() {
+        const chips = selectedContainer.querySelectorAll('.selected-chip');
+        const names = Array.from(chips).map((c) => (c.dataset.ingredient || '').toLowerCase());
+        countEl.textContent = chips.length + ' selected';
+        emptyEl.hidden = chips.length > 0;
+
+        stapleChips.forEach((btn) => {
+          const staple = (btn.dataset.staple || '').toLowerCase();
+          const isSelected = names.includes(staple);
+          btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          const icon = btn.querySelector('.material-symbols-outlined');
+          if (icon) {
+            icon.textContent = isSelected ? 'check' : 'add';
+            icon.classList.toggle('text-primary', isSelected);
+            icon.classList.toggle('text-muted', !isSelected);
+          }
+          btn.classList.toggle('bg-surface-input', isSelected);
+          btn.classList.toggle('text-muted', isSelected);
+          btn.classList.toggle('bg-surface-card', !isSelected);
+          btn.classList.toggle('text-on-surface', !isSelected);
+        });
+      }
+
+      function addIngredient(name) {
+        const clean = (name || '').trim();
+        if (!clean) return;
+        const exists = Array.from(selectedContainer.querySelectorAll('.selected-chip'))
+          .some((c) => (c.dataset.ingredient || '').toLowerCase() === clean.toLowerCase());
+        if (exists) return;
+
+        const chip = document.createElement('span');
+        chip.dataset.componentId = 'chip-input';
+        chip.dataset.componentType = 'chip';
+        chip.dataset.componentVariant = 'input';
+        chip.dataset.ingredient = clean;
+        chip.className = 'selected-chip inline-flex items-center gap-xs px-md py-sm rounded-full bg-surface-card border border-primary text-on-surface font-label text-label-sm';
+
+        const label = document.createElement('span');
+        label.dataset.designTextToken = 'label-sm';
+        label.textContent = clean;
+
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.setAttribute('aria-label', 'Remove ' + clean);
+        removeBtn.className = 'remove-chip inline-flex items-center justify-center text-muted hover:text-on-surface';
+        removeBtn.innerHTML = '<span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>';
+
+        chip.appendChild(label);
+        chip.appendChild(removeBtn);
+        selectedContainer.appendChild(chip);
+        updateState();
+      }
+
+      selectedContainer.addEventListener('click', (e) => {
+        const btn = e.target.closest('.remove-chip');
+        if (!btn) return;
+        const chip = btn.closest('.selected-chip');
+        if (chip) {
+          chip.remove();
+          updateState();
+        }
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        addIngredient(input.value);
+        input.value = '';
+      });
+
+      stapleChips.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const name = btn.dataset.staple || '';
+          const existing = Array.from(selectedContainer.querySelectorAll('.selected-chip'))
+            .find((c) => (c.dataset.ingredient || '').toLowerCase() === name.toLowerCase());
+          if (existing) {
+            existing.remove();
+            updateState();
+          } else {
+            addIngredient(name);
+          }
+        });
+      });
+
+      clearBtn.addEventListener('click', () => {
+        selectedContainer.innerHTML = '';
+        updateState();
+      });
+
+      document.querySelectorAll('.pref-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const group = pill.dataset.prefGroup;
+          document.querySelectorAll(`.pref-pill[data-pref-group="${group}"]`).forEach((p) => {
+            const isActive = p === pill;
+            p.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            p.classList.toggle('bg-primary', isActive);
+            p.classList.toggle('text-on-primary', isActive);
+            p.classList.toggle('bg-surface-input', !isActive);
+            p.classList.toggle('border', !isActive);
+            p.classList.toggle('border-outline', !isActive);
+            p.classList.toggle('text-muted', !isActive);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
+

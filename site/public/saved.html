@@ -1,0 +1,337 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CookSmart â€” Saved</title>
+  <script src="theme.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-surface flex flex-col pb-24">
+
+    <!-- Top Header -->
+    <header class="px-xl pt-xl pb-lg flex items-center justify-between gap-md">
+      <div class="flex items-center gap-sm min-w-0">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Saved Recipes</h1>
+        <span id="saved-count-badge" class="inline-flex items-center justify-center px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums whitespace-nowrap shrink-0" data-design-text-token="label-sm">4 saved</span>
+      </div>
+
+      <div class="flex items-center gap-sm shrink-0">
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Switch to light mode"
+          title="Switch to light mode"
+          class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-card border border-outline text-on-surface hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          <span id="theme-icon" class="material-symbols-outlined text-body-md" aria-hidden="true">light_mode</span>
+        </button>
+        <!-- COMPONENT: button-with-icon -->
+        <a
+          href="ingredients.html"
+          data-component-id="button-with-icon"
+          data-component-type="button"
+          data-component-variant="with-icon"
+          class="inline-flex items-center justify-center gap-xs bg-surface-card border border-outline text-on-surface hover:border-primary px-md py-sm rounded-full font-label text-label-sm whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-sm">New</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-xl px-xl">
+
+      <!-- Compact Search / Filter Bar -->
+      <section aria-label="Filter saved recipes">
+        <!-- COMPONENT: searchbar-standard -->
+        <form
+          id="saved-search-form"
+          data-component-id="searchbar-standard"
+          data-component-type="searchbar"
+          data-component-variant="standard"
+          role="search"
+          class="relative flex items-center w-full bg-surface-input border border-outline rounded-input px-lg py-md gap-md focus-within:border-primary transition-colors duration-state-change ease-state-change"
+        >
+          <button type="submit" aria-label="Filter saved recipes" class="inline-flex items-center justify-center text-muted shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+          </button>
+          <input
+            id="saved-search-input"
+            type="search"
+            aria-label="Filter saved by name or category"
+            placeholder="Filter saved by name or category..."
+            class="w-full bg-transparent border-0 p-0 font-body text-body-md text-on-surface-input placeholder:text-muted focus:ring-0 focus:outline-none"
+          />
+        </form>
+      </section>
+
+      <!-- 2-Column Mobile Grid of Saved Recipes -->
+      <section aria-label="Saved recipe collection" class="flex flex-col gap-lg">
+        <div id="saved-grid" class="grid grid-cols-2 gap-md items-stretch">
+
+          <!-- Saved Card 1 -->
+          <article
+            data-component-id="card-elevated"
+            data-component-type="card"
+            data-component-variant="elevated"
+            data-search="garlic butter herb chicken skillet 420 kcal"
+            class="saved-card bg-surface-card border border-outline rounded-card overflow-hidden flex flex-col h-full"
+          >
+            <div class="relative w-full aspect-[4/3] bg-surface-input overflow-hidden">
+              <img
+                src="images/recipe_herb_chicken_skillet.jpg"
+                alt="Garlic butter herb chicken skillet"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-sm left-sm inline-flex items-center gap-xs bg-surface/90 text-on-surface px-sm py-xs rounded-full border border-outline font-label text-label-sm tabular-nums">
+                <span class="material-symbols-outlined text-primary text-label-sm" aria-hidden="true">schedule</span>
+                <span data-design-text-token="label-sm">25m</span>
+              </span>
+              <button
+                type="button"
+                aria-label="Remove Garlic Butter Herb Chicken from saved"
+                class="remove-saved-btn absolute top-sm right-sm inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface/90 border border-outline text-primary hover:bg-surface-input transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">bookmark</span>
+              </button>
+            </div>
+            <a href="recipe.html" class="p-md flex-1 flex flex-col justify-between gap-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <h2 class="font-title text-label-lg text-on-surface-card text-balance" data-design-text-token="label-lg">Garlic Butter Herb Chicken</h2>
+              <p class="font-label text-label-sm text-muted tabular-nums" data-design-text-token="label-sm">Skillet &middot; 420 kcal</p>
+            </a>
+          </article>
+
+          <!-- Saved Card 2 -->
+          <article
+            data-component-id="card-elevated"
+            data-component-type="card"
+            data-component-variant="elevated"
+            data-search="spicy vodka rigatoni pasta 540 kcal"
+            class="saved-card bg-surface-card border border-outline rounded-card overflow-hidden flex flex-col h-full"
+          >
+            <div class="relative w-full aspect-[4/3] bg-surface-input overflow-hidden">
+              <img
+                src="images/recipe_spicy_rigatoni.jpg"
+                alt="Spicy vodka rigatoni pasta"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-sm left-sm inline-flex items-center gap-xs bg-surface/90 text-on-surface px-sm py-xs rounded-full border border-outline font-label text-label-sm tabular-nums">
+                <span class="material-symbols-outlined text-primary text-label-sm" aria-hidden="true">schedule</span>
+                <span data-design-text-token="label-sm">22m</span>
+              </span>
+              <button
+                type="button"
+                aria-label="Remove Spicy Vodka Rigatoni from saved"
+                class="remove-saved-btn absolute top-sm right-sm inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface/90 border border-outline text-primary hover:bg-surface-input transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">bookmark</span>
+              </button>
+            </div>
+            <a href="recipe.html" class="p-md flex-1 flex flex-col justify-between gap-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <h2 class="font-title text-label-lg text-on-surface-card text-balance" data-design-text-token="label-lg">Spicy Vodka Rigatoni</h2>
+              <p class="font-label text-label-sm text-muted tabular-nums" data-design-text-token="label-sm">Pasta &middot; 540 kcal</p>
+            </a>
+          </article>
+
+          <!-- Saved Card 3 -->
+          <article
+            data-component-id="card-elevated"
+            data-component-type="card"
+            data-component-variant="elevated"
+            data-search="crispy garlic butter salmon quick 15m 420 kcal"
+            class="saved-card bg-surface-card border border-outline rounded-card overflow-hidden flex flex-col h-full"
+          >
+            <div class="relative w-full aspect-[4/3] bg-surface-input overflow-hidden">
+              <img
+                src="images/recipe_garlic_salmon.jpg"
+                alt="Crispy garlic butter salmon"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-sm left-sm inline-flex items-center gap-xs bg-surface/90 text-on-surface px-sm py-xs rounded-full border border-outline font-label text-label-sm tabular-nums">
+                <span class="material-symbols-outlined text-primary text-label-sm" aria-hidden="true">schedule</span>
+                <span data-design-text-token="label-sm">15m</span>
+              </span>
+              <button
+                type="button"
+                aria-label="Remove Crispy Garlic Salmon from saved"
+                class="remove-saved-btn absolute top-sm right-sm inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface/90 border border-outline text-primary hover:bg-surface-input transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">bookmark</span>
+              </button>
+            </div>
+            <a href="recipe.html" class="p-md flex-1 flex flex-col justify-between gap-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <h2 class="font-title text-label-lg text-on-surface-card text-balance" data-design-text-token="label-lg">Crispy Garlic Salmon</h2>
+              <p class="font-label text-label-sm text-muted tabular-nums" data-design-text-token="label-sm">Quick &middot; 420 kcal</p>
+            </a>
+          </article>
+
+          <!-- Saved Card 4 -->
+          <article
+            data-component-id="card-elevated"
+            data-component-type="card"
+            data-component-variant="elevated"
+            data-search="charred teriyaki chicken bowl bowls 480 kcal"
+            class="saved-card bg-surface-card border border-outline rounded-card overflow-hidden flex flex-col h-full"
+          >
+            <div class="relative w-full aspect-[4/3] bg-surface-input overflow-hidden">
+              <img
+                src="images/recipe_teriyaki_bowl.jpg"
+                alt="Charred teriyaki chicken bowl"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-sm left-sm inline-flex items-center gap-xs bg-surface/90 text-on-surface px-sm py-xs rounded-full border border-outline font-label text-label-sm tabular-nums">
+                <span class="material-symbols-outlined text-primary text-label-sm" aria-hidden="true">schedule</span>
+                <span data-design-text-token="label-sm">25m</span>
+              </span>
+              <button
+                type="button"
+                aria-label="Remove Teriyaki Chicken Bowl from saved"
+                class="remove-saved-btn absolute top-sm right-sm inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface/90 border border-outline text-primary hover:bg-surface-input transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">bookmark</span>
+              </button>
+            </div>
+            <a href="recipe.html" class="p-md flex-1 flex flex-col justify-between gap-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <h2 class="font-title text-label-lg text-on-surface-card text-balance" data-design-text-token="label-lg">Teriyaki Chicken Bowl</h2>
+              <p class="font-label text-label-sm text-muted tabular-nums" data-design-text-token="label-sm">Bowls &middot; 480 kcal</p>
+            </a>
+          </article>
+
+        </div>
+
+        <!-- Empty-State Fallback -->
+        <div id="empty-state" hidden class="bg-surface-card border border-outline rounded-card p-2xl flex flex-col items-center text-center gap-md">
+          <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-input text-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bookmark_border</span>
+          </span>
+          <div class="flex flex-col gap-xs">
+            <h2 class="font-title text-title-md text-on-surface-card" data-design-text-token="title-md">No saved recipes found</h2>
+            <p class="font-body text-body-md text-muted text-pretty" data-design-text-token="body-md">Try another search or craft a new dish from your pantry.</p>
+          </div>
+          <a
+            href="index.html"
+            class="inline-flex items-center justify-center gap-xs bg-primary text-on-primary hover:bg-primary-hover px-xl py-md rounded-input font-label text-label-lg transition-colors duration-state-change ease-state-change"
+          >
+            <span data-design-text-token="label-lg">Browse Recipes</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Persistent Bottom Navigation Bar -->
+    <nav
+      aria-label="Primary navigation"
+      class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-surface-card border-t border-outline px-lg py-sm"
+    >
+      <ul class="grid grid-cols-4 items-center">
+        <li>
+          <a
+            href="index.html"
+            class="flex flex-col items-center justify-center gap-xs py-xs text-muted hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+          >
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a
+            href="ingredients.html"
+            class="flex flex-col items-center justify-center gap-xs py-xs text-muted hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+          >
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">kitchen</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Pantry</span>
+          </a>
+        </li>
+        <li>
+          <a
+            href="recipe.html"
+            class="flex flex-col items-center justify-center gap-xs py-xs text-muted hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+          >
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Recipe</span>
+          </a>
+        </li>
+        <li>
+          <a
+            href="saved.html"
+            aria-current="page"
+            class="flex flex-col items-center justify-center gap-xs py-xs text-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+          >
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">bookmark</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Saved</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('saved-search-input');
+      const searchForm = document.getElementById('saved-search-form');
+      const badge = document.getElementById('saved-count-badge');
+      const emptyEl = document.getElementById('empty-state');
+      const grid = document.getElementById('saved-grid');
+
+      function updateView() {
+        const query = (searchInput.value || '').trim().toLowerCase();
+        const cards = Array.from(grid.querySelectorAll('.saved-card'));
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const text = (card.dataset.search || '').toLowerCase();
+          const show = !query || text.includes(query);
+          card.hidden = !show;
+          if (show) visibleCount += 1;
+        });
+
+        badge.textContent = cards.length + ' saved';
+        emptyEl.hidden = visibleCount > 0;
+        grid.hidden = visibleCount === 0;
+      }
+
+      searchInput.addEventListener('input', updateView);
+      searchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        updateView();
+      });
+
+      grid.addEventListener('click', (e) => {
+        const btn = e.target.closest('.remove-saved-btn');
+        if (!btn) return;
+        const card = btn.closest('.saved-card');
+        if (card) {
+          card.remove();
+          updateView();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+
+

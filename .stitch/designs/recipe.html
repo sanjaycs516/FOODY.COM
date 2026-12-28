@@ -1,0 +1,287 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CookSmart â€” Recipe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-surface flex flex-col pb-24">
+
+    <!-- Top Hero Header -->
+    <header class="relative w-full aspect-[16/11] bg-surface-card overflow-hidden">
+      <img
+        src="../../images/recipe_herb_chicken_skillet.jpg"
+        alt="Sizzling garlic butter herb chicken skillet with baby spinach and thyme"
+        class="w-full h-full object-cover"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/20 to-surface/60"></div>
+
+      <div class="absolute top-0 inset-x-0 p-xl flex items-center justify-between gap-md">
+        <a
+          href="ingredients.html"
+          aria-label="Back to Pantry"
+          class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface/90 border border-outline text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+
+        <!-- COMPONENT: button-primary-pill -->
+        <button
+          id="save-recipe-btn"
+          data-component-id="button-primary-pill"
+          data-component-type="button"
+          data-component-variant="primary"
+          type="button"
+          aria-pressed="false"
+          class="inline-flex items-center justify-center gap-xs bg-primary text-on-primary hover:bg-primary-hover px-lg py-sm rounded-full font-label text-label-sm whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          <span id="save-icon" class="material-symbols-outlined text-body-md" aria-hidden="true">bookmark_border</span>
+          <span id="save-label" data-design-text-token="label-sm">Save</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-2xl px-xl -mt-4 relative z-10">
+
+      <!-- Title & Metadata Pills -->
+      <section class="flex flex-col gap-md" aria-labelledby="recipe-title">
+        <h1 id="recipe-title" class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">Garlic Butter Herb Chicken Skillet</h1>
+
+        <div class="flex flex-wrap items-center gap-sm">
+          <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-card border border-outline text-on-surface font-label text-label-sm tabular-nums">
+            <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">schedule</span>
+            <span data-design-text-token="label-sm">25 mins</span>
+          </span>
+          <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-card border border-outline text-on-surface font-label text-label-sm tabular-nums">
+            <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">group</span>
+            <span data-design-text-token="label-sm">2 servings</span>
+          </span>
+          <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-card border border-outline text-on-surface font-label text-label-sm">
+            <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">bolt</span>
+            <span data-design-text-token="label-sm">Easy</span>
+          </span>
+          <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-card border border-outline text-on-surface font-label text-label-sm tabular-nums">
+            <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">local_fire_department</span>
+            <span data-design-text-token="label-sm">420 kcal</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- Ingredients Section -->
+      <section class="bg-surface-card border border-outline rounded-card p-lg flex flex-col gap-md" aria-labelledby="ingredients-heading">
+        <div class="flex items-baseline justify-between gap-md">
+          <h2 id="ingredients-heading" class="font-title text-title-md text-on-surface-card" data-design-text-token="title-md">Ingredients</h2>
+          <span id="checked-count" class="font-label text-label-sm text-muted tabular-nums" data-design-text-token="label-sm">0 of 7 ready</span>
+        </div>
+
+        <ul class="flex flex-col divide-y divide-outline">
+          <li class="py-md first:pt-0 last:pb-0">
+            <label class="flex items-center justify-between gap-md cursor-pointer">
+              <span class="flex items-center gap-md">
+                <input type="checkbox" class="ingredient-check h-5 w-5 rounded-sm bg-surface-input border-outline text-primary focus:ring-primary focus:ring-offset-0" />
+                <span class="ingredient-name font-body text-body-md text-on-surface-card" data-design-text-token="body-md">Chicken breast fillets</span>
+              </span>
+              <span class="font-label text-label-sm text-muted tabular-nums shrink-0" data-design-text-token="label-sm">2 pcs (340 g)</span>
+            </label>
+          </li>
+
+          <li class="py-md first:pt-0 last:pb-0">
+            <label class="flex items-center justify-between gap-md cursor-pointer">
+              <span class="flex items-center gap-md">
+                <input type="checkbox" class="ingredient-check h-5 w-5 rounded-sm bg-surface-input border-outline text-primary focus:ring-primary focus:ring-offset-0" />
+                <span class="ingredient-name font-body text-body-md text-on-surface-card" data-design-text-token="body-md">Garlic cloves, minced</span>
+              </span>
+              <span class="font-label text-label-sm text-muted tabular-nums shrink-0" data-design-text-token="label-sm">4 cloves</span>
+            </label>
+          </li>
+
+          <li class="py-md first:pt-0 last:pb-0">
+            <label class="flex items-center justify-between gap-md cursor-pointer">
+              <span class="flex items-center gap-md">
+                <input type="checkbox" class="ingredient-check h-5 w-5 rounded-sm bg-surface-input border-outline text-primary focus:ring-primary focus:ring-offset-0" />
+                <span class="ingredient-name font-body text-body-md text-on-surface-card" data-design-text-token="body-md">Fresh baby spinach</span>
+              </span>
+              <span class="font-label text-label-sm text-muted tabular-nums shrink-0" data-design-text-token="label-sm">2 cups</span>
+            </label>
+          </li>
+
+          <li class="py-md first:pt-0 last:pb-0">
+            <label class="flex items-center justify-between gap-md cursor-pointer">
+              <span class="flex items-center gap-md">
+                <input type="checkbox" class="ingredient-check h-5 w-5 rounded-sm bg-surface-input border-outline text-primary focus:ring-primary focus:ring-offset-0" />
+                <span class="ingredient-name font-body text-body-md text-on-surface-card" data-design-text-token="body-md">Unsalted butter</span>
+              </span>
+              <span class="font-label text-label-sm text-muted tabular-nums shrink-0" data-design-text-token="label-sm">2 tbsp</span>
+            </label>
+          </li>
+
+          <li class="py-md first:pt-0 last:pb-0">
+            <label class="flex items-center justify-between gap-md cursor-pointer">
+              <span class="flex items-center gap-md">
+                <input type="checkbox" class="ingredient-check h-5 w-5 rounded-sm bg-surface-input border-outline text-primary focus:ring-primary focus:ring-offset-0" />
+                <span class="ingredient-name font-body text-body-md text-on-surface-card" data-design-text-token="body-md">Extra-virgin olive oil</span>
+              </span>
+              <span class="font-label text-label-sm text-muted tabular-nums shrink-0" data-design-text-token="label-sm">1 tbsp</span>
+            </label>
+          </li>
+
+          <li class="py-md first:pt-0 last:pb-0">
+            <label class="flex items-center justify-between gap-md cursor-pointer">
+              <span class="flex items-center gap-md">
+                <input type="checkbox" class="ingredient-check h-5 w-5 rounded-sm bg-surface-input border-outline text-primary focus:ring-primary focus:ring-offset-0" />
+                <span class="ingredient-name font-body text-body-md text-on-surface-card" data-design-text-token="body-md">Fresh thyme &amp; parsley</span>
+              </span>
+              <span class="font-label text-label-sm text-muted tabular-nums shrink-0" data-design-text-token="label-sm">1 tbsp</span>
+            </label>
+          </li>
+
+          <li class="py-md first:pt-0 last:pb-0">
+            <label class="flex items-center justify-between gap-md cursor-pointer">
+              <span class="flex items-center gap-md">
+                <input type="checkbox" class="ingredient-check h-5 w-5 rounded-sm bg-surface-input border-outline text-primary focus:ring-primary focus:ring-offset-0" />
+                <span class="ingredient-name font-body text-body-md text-on-surface-card" data-design-text-token="body-md">Fresh lemon juice</span>
+              </span>
+              <span class="font-label text-label-sm text-muted tabular-nums shrink-0" data-design-text-token="label-sm">1 tbsp</span>
+            </label>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Step-by-Step Instructions Section -->
+      <section class="flex flex-col gap-md" aria-labelledby="steps-heading">
+        <h2 id="steps-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Step-by-Step Instructions</h2>
+
+        <ol class="flex flex-col gap-md">
+          <li class="bg-surface-card border border-outline rounded-card p-lg flex items-start gap-md">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">1</span>
+            <p class="font-body text-body-md text-on-surface-card text-pretty" data-design-text-token="body-md">Pat the chicken breasts dry and season both sides generously with sea salt and cracked black pepper.</p>
+          </li>
+
+          <li class="bg-surface-card border border-outline rounded-card p-lg flex items-start gap-md">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">2</span>
+            <p class="font-body text-body-md text-on-surface-card text-pretty" data-design-text-token="body-md">Heat olive oil in a cast-iron skillet over medium-high heat. Sear chicken for 5â€“6 minutes per side until golden and cooked through, then transfer to a warm plate.</p>
+          </li>
+
+          <li class="bg-surface-card border border-outline rounded-card p-lg flex items-start gap-md">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">3</span>
+            <p class="font-body text-body-md text-on-surface-card text-pretty" data-design-text-token="body-md">Lower heat to medium, melt the butter, and sautÃ© minced garlic with thyme for 45 seconds until fragrant. Toss in baby spinach until just wilted.</p>
+          </li>
+
+          <li class="bg-surface-card border border-outline rounded-card p-lg flex items-start gap-md">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">4</span>
+            <p class="font-body text-body-md text-on-surface-card text-pretty" data-design-text-token="body-md">Return chicken to the skillet, spoon the garlic herb butter over the fillets, finish with fresh lemon juice and parsley, and serve hot.</p>
+          </li>
+        </ol>
+      </section>
+
+    </main>
+
+    <!-- Persistent Bottom Navigation Bar -->
+    <nav
+      aria-label="Primary navigation"
+      class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-surface-card border-t border-outline px-lg py-sm"
+    >
+      <ul class="grid grid-cols-4 items-center">
+        <li>
+          <a
+            href="index.html"
+            class="flex flex-col items-center justify-center gap-xs py-xs text-muted hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+          >
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a
+            href="ingredients.html"
+            class="flex flex-col items-center justify-center gap-xs py-xs text-muted hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+          >
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">kitchen</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Pantry</span>
+          </a>
+        </li>
+        <li>
+          <a
+            href="recipe.html"
+            aria-current="page"
+            class="flex flex-col items-center justify-center gap-xs py-xs text-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+          >
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Recipe</span>
+          </a>
+        </li>
+        <li>
+          <a
+            href="saved.html"
+            class="flex flex-col items-center justify-center gap-xs py-xs text-muted hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+          >
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bookmark</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Saved</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const saveBtn = document.getElementById('save-recipe-btn');
+      const saveIcon = document.getElementById('save-icon');
+      const saveLabel = document.getElementById('save-label');
+
+      saveBtn.addEventListener('click', () => {
+        const isSaved = saveBtn.getAttribute('aria-pressed') === 'true';
+        const nextSaved = !isSaved;
+        saveBtn.setAttribute('aria-pressed', nextSaved ? 'true' : 'false');
+        saveIcon.textContent = nextSaved ? 'bookmark' : 'bookmark_border';
+        saveIcon.style.fontVariationSettings = nextSaved ? "'FILL' 1" : "'FILL' 0";
+        saveLabel.textContent = nextSaved ? 'Saved' : 'Save';
+      });
+
+      const checkboxes = document.querySelectorAll('.ingredient-check');
+      const countEl = document.getElementById('checked-count');
+
+      function updateChecked() {
+        let ready = 0;
+        checkboxes.forEach((cb) => {
+          const nameEl = cb.closest('label').querySelector('.ingredient-name');
+          if (cb.checked) {
+            ready += 1;
+            nameEl.classList.add('line-through', 'text-muted');
+            nameEl.classList.remove('text-on-surface-card');
+          } else {
+            nameEl.classList.remove('line-through', 'text-muted');
+            nameEl.classList.add('text-on-surface-card');
+          }
+        });
+        countEl.textContent = ready + ' of ' + checkboxes.length + ' ready';
+      }
+
+      checkboxes.forEach((cb) => cb.addEventListener('change', updateChecked));
+    })();
+  </script>
+</body>
+</html>
+
